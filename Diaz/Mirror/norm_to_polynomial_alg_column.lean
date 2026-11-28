@@ -16,7 +16,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Diaz.Mirror.norm_to_polynomial_alg
+public import Diaz.Mirror.exists_iteratedDeriv_reduced_presentation
 
 /-!
 # A small non-zero derivative gives an integer polynomial that is small at `ω`, in the column case
@@ -50,11 +50,51 @@ proof accepted on Prove2Me as `FourExp.norm_to_polynomial_alg_column`.
 
 namespace Diaz
 
-namespace NormToPolynomialAlgColumn
+namespace NormToPolynomialAlg
 
 open Polynomial
 
-end NormToPolynomialAlgColumn
+/-- A coefficient of an integer polynomial is at most its length. -/
+lemma natAbs_coeff_le (P : Polynomial ℤ) (i : ℕ) :
+    (P.coeff i).natAbs ≤ ∑ j ∈ P.support, (P.coeff j).natAbs := by
+  by_cases hi : i ∈ P.support
+  · exact Finset.single_le_sum (f := fun j => (P.coeff j).natAbs) (fun _ _ => Nat.zero_le _) hi
+  · rw [notMem_support_iff.1 hi]; simp
+
+/-- Multiplying by an integer `a` multiplies the length by `|a|` at most. -/
+lemma length_C_C_mul_le {a : ℤ} {P : Polynomial (Polynomial ℤ)} {x y : ℝ} (ha : |(a : ℝ)| ≤ x)
+    (hP : ((∑ k ∈ P.support, ∑ i ∈ (P.coeff k).support, ((P.coeff k).coeff i).natAbs : ℕ) : ℝ)
+      ≤ y) :
+    ((∑ k ∈ (C (C a) * P).support, ∑ i ∈ ((C (C a) * P).coeff k).support,
+      (((C (C a) * P).coeff k).coeff i).natAbs : ℕ) : ℝ) ≤ x * y := by
+  have h := Transcendence.length_mul_le (C (C a)) P
+  have hC : ∑ k ∈ (C (C a)).support, ∑ i ∈ ((C (C a)).coeff k).support,
+      (((C (C a)).coeff k).coeff i).natAbs = a.natAbs := by
+    by_cases ha0 : a = 0
+    · simp [ha0]
+    · rw [support_C (C_ne_zero.2 ha0), Finset.sum_singleton, coeff_C_zero, support_C ha0,
+        Finset.sum_singleton, coeff_C_zero]
+  rw [hC] at h
+  refine (Nat.cast_le.2 h).trans ?_
+  rw [Nat.cast_mul, Nat.cast_natAbs, Int.cast_abs]
+  exact mul_le_mul ha hP (Nat.cast_nonneg _) ((abs_nonneg _).trans ha)
+
+/-- The length of a sum is at most the number of terms times a bound on their lengths. -/
+lemma norm_to_polynomial_alg_length_sum_le {ι : Type*} (s : Finset ι) (f : ι →
+    Polynomial (Polynomial ℤ)) (B : ℝ)
+    (h : ∀ i ∈ s, ((∑ k ∈ (f i).support, ∑ j ∈ ((f i).coeff k).support,
+      (((f i).coeff k).coeff j).natAbs : ℕ) : ℝ) ≤ B) :
+    ((∑ k ∈ (∑ i ∈ s, f i).support, ∑ j ∈ ((∑ i ∈ s, f i).coeff k).support,
+      (((∑ i ∈ s, f i).coeff k).coeff j).natAbs : ℕ) : ℝ) ≤ s.card * B := by
+  refine (Nat.cast_le.2 (Transcendence.length_sum_le s f)).trans ?_
+  rw [Nat.cast_sum]
+  exact (Finset.sum_le_sum h).trans (by rw [Finset.sum_const, nsmul_eq_mul])
+
+/-- For `A ≥ 1`, a nonnegative `x` is at most `e^(x A)`. -/
+lemma le_exp_mul {x A : ℝ} (hx : 0 ≤ x) (hA : 1 ≤ A) : x ≤ Real.exp (x * A) := by
+  nlinarith [Real.add_one_le_exp (x * A), mul_le_mul_of_nonneg_left hA hx]
+
+end NormToPolynomialAlg
 
 open Polynomial NormToPolynomialAlgColumn in
 /-- **A small polynomial, one algebraic column.** Let $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$
@@ -67,23 +107,7 @@ theorem norm_to_polynomial_alg_column
     (hQroot : Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ Q = 0)
     (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree →
         Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ A = 0 → A = 0)
-    (hpres : ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
-      ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
-      ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
-        (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
-        (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
-            (((R i j k μ ν).coeff r).coeff h).natAbs ≤
-          c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
-        (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * (1 + m + S + T * a)) ∧
-        ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
-          Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-                ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
-                Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
-            ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
-          Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
-            (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν))
+    (hpres : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a))
     (κ κ' : ℝ) (hκ : 0 < κ) (hκ' : 0 < κ') :
     ∃ k : ℝ, 0 < k ∧ ∀ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →
       ∀ M : ℕ, (M : ℝ) ≤ κ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ →
@@ -113,6 +137,7 @@ theorem norm_to_polynomial_alg_column
             Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 * Real.sqrt (Real.log (N : ℝ)))) * (k *
                 (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 / Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 /
                     Real.sqrt (Real.log (N : ℝ)))))) := by
+  simp only [ReducedPresentations] at hpres
   -- The presentation of the derivatives, the norm down to `ℚ(ω)`, and the growth bound for
   -- the grid `T ≤ 14 N`.
   obtain ⟨c, hc⟩ := hpres

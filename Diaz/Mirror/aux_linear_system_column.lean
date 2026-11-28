@@ -18,7 +18,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Diaz.Mirror.aux_linear_system
+public import Diaz.Mirror.exists_iteratedDeriv_reduced_presentation
 
 /-!
 # The auxiliary linear system, in the column case
@@ -48,9 +48,22 @@ proof accepted on Prove2Me as `FourExp.aux_linear_system_column`.
 
 namespace Diaz
 
-namespace AuxLinearSystemColumn
+namespace AuxLinearSystem
 
-end AuxLinearSystemColumn
+/-- A single integer coefficient of `P ∈ ℤ[X][Y]` is at most its length. -/
+lemma natAbs_coeff_le_length (P : Polynomial (Polynomial ℤ)) (k i : ℕ) :
+    ((P.coeff k).coeff i).natAbs ≤
+      ∑ k ∈ P.support, ∑ i ∈ (P.coeff k).support, ((P.coeff k).coeff i).natAbs := by
+  by_cases hk : k ∈ P.support
+  · by_cases hi : i ∈ (P.coeff k).support
+    · exact (Finset.single_le_sum (f := fun i => ((P.coeff k).coeff i).natAbs)
+        (fun _ _ => Nat.zero_le _) hi).trans (Finset.single_le_sum
+          (f := fun k => ∑ i ∈ (P.coeff k).support, ((P.coeff k).coeff i).natAbs)
+          (fun _ _ => Nat.zero_le _) hk)
+    · rw [Polynomial.notMem_support_iff.1 hi]; simp
+  · rw [Polynomial.notMem_support_iff.1 hk]; simp
+
+end AuxLinearSystem
 
 open Polynomial
 
@@ -61,23 +74,7 @@ the conclusion of `Diaz.aux_linear_system` holds, with $d=\deg_YQ$.
 -/
 theorem aux_linear_system_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ))
-    (hpres : ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
-      ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
-      ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
-        (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
-        (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
-            (((R i j k μ ν).coeff r).coeff h).natAbs ≤
-          c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
-        (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * (1 + m + S + T * a)) ∧
-        ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
-          Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-                ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
-                Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
-            ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
-          Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
-            (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν)) :
+    (hpres : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a)) :
     ∃ κ₁ : ℝ, 0 < κ₁ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →
       ∃ M : ℕ, 0 < M ∧ (M : ℝ) ≤ κ₁ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ ∧ ∃ R : ℕ,
           2 * R ≤ ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ * (2 * N) * (2 * N) * M *
@@ -98,6 +95,7 @@ theorem aux_linear_system_column
               (fun i j k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) *
                   ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) *
                       x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂) = 0 := by
+  simp only [ReducedPresentations] at hpres
   classical
   -- The derivatives at the points `a y₁ + b y₂`, as values of polynomials reduced modulo `Q`.
   obtain ⟨c, hc⟩ := hpres

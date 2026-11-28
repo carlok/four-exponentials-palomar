@@ -70,7 +70,7 @@ theorem construction_core_1973
   obtain ⟨κ, hκ, N₃, h3⟩ := auxiliary_function_alg x₁ x₂ y₁ y₂ hexp ω ω₁ Q hQm hQd hQroot hQmin
     D E G H hD hE hG hH
   obtain ⟨κ', hκ', N₄, h4⟩ := extrapolation x₁ x₂ y₁ y₂ hy κ hκ
-  obtain ⟨k, hk, h5⟩ := norm_to_polynomial_alg x₁ x₂ y₁ y₂ hexp ω ω₁ Q hQm hQd hQroot hQmin
+  obtain ⟨k, hk, h5⟩ := norm_to_polynomial_alg x₁ x₂ y₁ y₂ hexp ω ω₁ Q hQm hQroot hQmin
     D E G H hD hE hG hH κ κ' hκ hκ'
   refine ⟨ω, hω, k, hk, fun C => ?_⟩
   obtain ⟨N₅, h5C⟩ := h5 C

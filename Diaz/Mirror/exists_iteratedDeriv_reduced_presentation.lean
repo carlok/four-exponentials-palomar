@@ -82,6 +82,40 @@ lemma monomial_mul_degrees (P : ℤ[X][X]) (μ ν : ℕ) {e n : ℕ}
 
 end ExistsIteratedDerivReducedPresentation
 
+/-- Reduced presentations modulo `Q` of the derivatives of the auxiliary exponential polynomial at
+the grid points, with `X`-degrees at most `M + c deg(S, T, a, m)`: the conclusion of
+`reduce_presentation`, and the hypothesis of the steps that follow it in the column case. -/
+abbrev ReducedPresentations (x₁ x₂ y₁ y₂ ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ))
+    (deg : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
+  ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
+    ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
+    ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
+      (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
+      (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
+          (((R i j k μ ν).coeff r).coeff h).natAbs ≤
+        c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
+      (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * deg S T a m) ∧
+      ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
+        Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
+            (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
+              ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
+              Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
+          ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
+        Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
+          (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
+            Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν)
+
+/-- A larger degree budget keeps reduced presentations. -/
+theorem ReducedPresentations.mono {x₁ x₂ y₁ y₂ ω ω₁ : ℂ} {Q : Polynomial (Polynomial ℤ)}
+    {deg deg' : ℕ → ℕ → ℕ → ℕ → ℕ} (h : ∀ S T a m, deg S T a m ≤ deg' S T a m)
+    (hp : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q deg) :
+    ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q deg' := by
+  obtain ⟨c, hc⟩ := hp
+  refine ⟨c, fun S T M a b m => ?_⟩
+  obtain ⟨Λ, hΛ, hΛn, R, hRd, hRl, hRx, hR⟩ := hc S T M a b m
+  exact ⟨Λ, hΛ, hΛn, R, hRd, hRl, fun i j k μ ν r =>
+    (hRx i j k μ ν r).trans (Nat.add_le_add_left (Nat.mul_le_mul_left c (h S T a m)) M), hR⟩
+
 open Polynomial ExistsIteratedDerivReducedPresentation in
 /-- **Reduction modulo `Q`.** Presentations of the derivatives whose degrees in `X` and in `Y` are
 at most `c deg(S, T, a, m)`, with `1 ≤ deg(S, T, a, m) ≤ 1 + m + S + T (a + b)`, give reduced
@@ -107,24 +141,9 @@ theorem reduce_presentation (x₁ x₂ y₁ y₂ ω ω₁ : ℂ) (Q : Polynomial
                 f i j k * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
               ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
             ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              f i j k * Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ (P i j k)) :
-    ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
-      ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
-      ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
-        (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
-        (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
-            (((R i j k μ ν).coeff r).coeff h).natAbs ≤
-          c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
-        (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * deg S T a m) ∧
-        ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
-          Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-                ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
-                Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
-            ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
-          Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
-            (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν) := by
+              f i j k *
+                Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ (P i j k)) :
+    ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q deg := by
   obtain ⟨c₄, h4⟩ := hpres
   obtain ⟨C₀, h3⟩ := Transcendence.exists_modByMonic_length_le Q
   -- `Q ≠ 1`, since `φ(Q) = 0`
