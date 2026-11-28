@@ -15,12 +15,14 @@ public import Mathlib.Tactic.Positivity
 /-!
 # The construction
 
-Let $l_{11},l_{12},l_{21},l_{22}$ satisfy the hypotheses of Lemma . Then there are a transcendental
+Let $l_{11},l_{12},l_{21},l_{22}$ satisfy the hypotheses of `Diaz.rank_one_parametrization`. Then
+there are a transcendental
 $\omega$, functions $\sigma_1,\sigma_2$ and constants $a_1,a_2\ge1$ satisfying the hypotheses of
-Theorem , and pairs $x_1,x_2$ and $y_1,y_2$, each linearly independent over $\mathbb{Q}$, with the
+`Diaz.transcendence_criterion`, and pairs $x_1,x_2$ and $y_1,y_2$, each linearly independent over
+$\mathbb{Q}$, with the
 following property. For every $C$ and every large $N$ there are natural numbers $S,T,R_1,R_2,S'$,
 coefficients $c(i,j,h)\in\mathbb{C}$ ($i<S$, $j,h<T$), not all zero, and $\lambda>0$ such that
-* the inequality of Lemma holds, and
+* the inequality of `Diaz.nonvanishing_derivative` holds, and
 * whenever $a<R_1$, $b<R_2$, $s<S'$ and $G^{(s)}(ay_1+by_2)\neq0$, where
 $$ G(z)=\sum_{i<S}\sum_{j,h<T}c(i,j,h)\,z^{i}e^{(jx_1+hx_2)z}, $$
 some $P\in\mathbb{Z}[X]$ is small at $\omega$ for $(N,C)$ with respect to $\sigma_1,\sigma_2$.
@@ -43,13 +45,15 @@ namespace Diaz
 
 open Filter Topology
 
-/-- **The construction.** Let $l_{11},l_{12},l_{21},l_{22}$ satisfy the hypotheses of Lemma . Then
+/-- **The construction.** Let $l_{11},l_{12},l_{21},l_{22}$ satisfy the hypotheses of
+`Diaz.rank_one_parametrization`. Then
 there are a transcendental $\omega$, functions $\sigma_1,\sigma_2$ and constants $a_1,a_2\ge1$
-satisfying the hypotheses of Theorem , and pairs $x_1,x_2$ and $y_1,y_2$, each linearly independent
+satisfying the hypotheses of `Diaz.transcendence_criterion`, and pairs $x_1,x_2$ and $y_1,y_2$, each
+linearly independent
 over $\mathbb{Q}$, with the following property. For every $C$ and every large $N$ there are natural
 numbers $S,T,R_1,R_2,S'$, coefficients $c(i,j,h)\in\mathbb{C}$ ($i<S$, $j,h<T$), not all zero, and
 $\lambda>0$ such that
-* the inequality of Lemma holds, and
+* the inequality of `Diaz.nonvanishing_derivative` holds, and
 * whenever $a<R_1$, $b<R_2$, $s<S'$ and $G^{(s)}(ay_1+by_2)\neq0$, where
 $$ G(z)=\sum_{i<S}\sum_{j,h<T}c(i,j,h)\,z^{i}e^{(jx_1+hx_2)z}, $$
 some $P\in\mathbb{Z}[X]$ is small at $\omega$ for $(N,C)$ with respect to $\sigma_1,\sigma_2$. -/

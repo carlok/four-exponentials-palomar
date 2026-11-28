@@ -17,7 +17,8 @@ $l_{11}l_{22}=l_{12}l_{21}$ and
 $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}[l_{11},l_{12},l_{21},l_{22}] \le1$, and suppose that
 neither the rows nor the columns of $(l_{ij})$ are linearly dependent over $\mathbb{Q}$. Then there
 are a transcendental $\omega\in\mathbb{C}$, functions $\sigma_1,\sigma_2$ and constants
-$a_1,a_2\ge1$ satisfying the hypotheses of Theorem , such that for every $C\in\mathbb{R}$ there is
+$a_1,a_2\ge1$ satisfying the hypotheses of `Diaz.transcendence_criterion`, such that for every
+$C\in\mathbb{R}$ there is
 $N_0$ and for every $N>N_0$ a polynomial $P_N\in\mathbb{Z}[X]$ that is small at $\omega$ for $(N,C)$
 with respect to $\sigma_1,\sigma_2$.
 
@@ -52,7 +53,8 @@ complex numbers with every $e^{l_{ij}}$ algebraic, $l_{11}l_{22}=l_{12}l_{21}$ a
 $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}[l_{11},l_{12},l_{21},l_{22}] \le1$, and suppose that
 neither the rows nor the columns of $(l_{ij})$ are linearly dependent over $\mathbb{Q}$. Then there
 are a transcendental $\omega\in\mathbb{C}$, functions $\sigma_1,\sigma_2$ and constants
-$a_1,a_2\ge1$ satisfying the hypotheses of Theorem , such that for every $C\in\mathbb{R}$ there is
+$a_1,a_2\ge1$ satisfying the hypotheses of `Diaz.transcendence_criterion`, such that for every
+$C\in\mathbb{R}$ there is
 $N_0$ and for every $N>N_0$ a polynomial $P_N\in\mathbb{Z}[X]$ that is small at $\omega$ for $(N,C)$
 with respect to $\sigma_1,\sigma_2$. -/
 theorem small_polynomials_of_counterexample :

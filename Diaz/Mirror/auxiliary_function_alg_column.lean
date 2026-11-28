@@ -37,7 +37,8 @@ namespace Diaz
 $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$ and $Q\in\mathbb{Z}[X][Y]$ with $d=\deg_YQ\ge1$, such
 that no non-zero $A\in\mathbb{Z}[X][Y]$ with $\deg_YA<d$ vanishes at $(\omega,\omega_1)$, and
 suppose that the derivatives of the functions $F_q$ have reduced presentations as in the conclusion
-of Lemma . Then the conclusion of Lemma holds. -/
+of `Diaz.exists_iteratedDeriv_reduced_presentation_column`. Then the conclusion of
+`Diaz.auxiliary_function_alg` holds. -/
 theorem auxiliary_function_alg_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQd : 0 < Q.natDegree)
     (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree →

@@ -38,7 +38,7 @@ proof accepted on Prove2Me as `FourExp.construction_core_column`.
 namespace Diaz
 
 /-- **The core of the construction, one algebraic column.** If $x_1,x_2,y_1,y_2$ satisfy the column
-hypotheses, then the conclusion of Lemma holds. -/
+hypotheses, then the conclusion of `Diaz.construction_core_1973` holds. -/
 theorem construction_core_column
     (x₁ x₂ y₁ y₂ : ℂ) (hx : LinearIndependent ℚ ![x₁, x₂]) (hy : LinearIndependent ℚ ![y₁, y₂])
     (hexp₂ : ∀ i : Fin 2, IsAlgebraic ℚ (Complex.exp (![x₁, x₂] i * y₂)))

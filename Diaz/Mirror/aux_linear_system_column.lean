@@ -56,7 +56,8 @@ open Polynomial
 
 /-- **The linear system, one algebraic column.** Let $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$
 and $Q\in\mathbb{Z}[X][Y]$, and suppose that the derivatives of the functions $F_q$ have reduced
-presentations as in the conclusion of Lemma . Then the conclusion of Lemma holds, with $d=\deg_YQ$.
+presentations as in the conclusion of `Diaz.exists_iteratedDeriv_reduced_presentation_column`. Then
+the conclusion of `Diaz.aux_linear_system` holds, with $d=\deg_YQ$.
 -/
 theorem aux_linear_system_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ))

@@ -207,11 +207,13 @@ end ExistsIteratedDerivPresentationColumn
 open ExistsIteratedDerivPresentationColumn PresentationSize in
 /-- **Derivatives at a grid point, one algebraic column.** Let $x_1,x_2,y_1,y_2\in\mathbb{C}$ with
 $e^{x_1y_2}$ and $e^{x_2y_2}$ algebraic, and let $\omega,\omega_1$, $\varphi$ and $D,E_i,G_j,H_{ij}$
-be as in Lemma . There is $c\in\mathbb{N}$ such that for all $S,T,a,b,m\in\mathbb{N}$ there are
+be as in `Diaz.exists_iteratedDeriv_presentation`. There is $c\in\mathbb{N}$ such that for all
+$S,T,a,b,m\in\mathbb{N}$ there are
 $\Lambda\neq0$ with $|\Lambda|\le c^{\,c(1+m+S+T(a+b))}$ and $P_{ijh}\in\mathbb{Z}[X][Y]$ ($i<S$,
 $j,h<T$), of degree at most $c(1+m+S+Ta)$ in $X$ and in $Y$ and of length at most
 $$ c^{\,c(1+m+S+T(a+b))}\,(1+m+S+T+a+b)^{c(1+m+S)}, $$
-for which the identity of Lemma holds for all $f_{ijh}\in\mathbb{C}$. -/
+for which the identity of `Diaz.exists_iteratedDeriv_presentation` holds for all
+$f_{ijh}\in\mathbb{C}$. -/
 theorem exists_iteratedDeriv_presentation_column
     (x₁ x₂ y₁ y₂ : ℂ)
     (hexp₂ : ∀ i : Fin 2, IsAlgebraic ℚ (Complex.exp (![x₁, x₂] i * y₂)))

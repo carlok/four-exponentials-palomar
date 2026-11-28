@@ -60,7 +60,8 @@ open Polynomial NormToPolynomialAlgColumn in
 /-- **A small polynomial, one algebraic column.** Let $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$
 and let $Q\in\mathbb{Z}[X][Y]$ be monic in $Y$ with $Q(\omega,\omega_1)=0$ and minimal there, and
 suppose that the derivatives of the functions $F_q$ have reduced presentations as in the conclusion
-of Lemma . Then the conclusion of Lemma holds. -/
+of `Diaz.exists_iteratedDeriv_reduced_presentation_column`. Then the conclusion of
+`Diaz.norm_to_polynomial_alg` holds. -/
 theorem norm_to_polynomial_alg_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm : Q.Monic)
     (hQroot : Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ Q = 0)

@@ -148,7 +148,8 @@ open Polynomial ExistsMonicIntegralModelPresentation in
 /-- **One model for finitely many numbers.** Let $\omega\in\mathbb{C}$ be transcendental and let
 $(z_i)_{i\in I}$ be a finite family of complex numbers algebraic over $\mathbb{Q}(\omega)$. There
 are $\omega_1\in\mathbb{C}$ and $Q\in\mathbb{Z}[X][Y]$, monic in $Y$ of degree $d\ge1$, with
-$Q(\omega,\omega_1)=0$ and minimal there in the sense of Lemma , and $D,E_i\in\mathbb{Z}[X][Y]$ with
+$Q(\omega,\omega_1)=0$ and minimal there in the sense of
+`Transcendence.exists_monic_integral_model`, and $D,E_i\in\mathbb{Z}[X][Y]$ with
 $D(\omega,\omega_1)\neq0$ and
 $$ z_i\,D(\omega,\omega_1)=E_i(\omega,\omega_1)\qquad\text{for every }i. $$ -/
 theorem exists_monic_integral_model_presentation (ω : ℂ) (hω : Transcendental ℚ ω)
