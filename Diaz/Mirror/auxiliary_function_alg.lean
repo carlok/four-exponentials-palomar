@@ -21,6 +21,9 @@ $$ F_q^{(m)}(ay_1+by_2)=0\qquad\text{for all }a<t_1,\ b<t_2,\ m<S. $$
 
 Source: [Wal73, Lemme 4], with Siegel's lemma.
 
+The proof is `auxiliary_function_alg_column`, applied through `ReducedPresentations.mono` to the
+presentation of `exists_iteratedDeriv_reduced_presentation`.
+
 ## References
 
 * [Wal73] M. Waldschmidt, *Solution du huitième problème de Schneider*, J. Number Theory 5 (1973),

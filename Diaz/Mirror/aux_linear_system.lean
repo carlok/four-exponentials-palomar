@@ -29,9 +29,13 @@ Write `φ(P) = P(ω, ω₁)` for `P ∈ ℤ[X][Y]`, `S = ⌊N² / √(log N)⌋`
 For each point `a y₁ + b y₂` and order `m`, `Λ F_q⁽ᵐ⁾(a y₁ + b y₂) = φ(∑ q_{ijkμν} R_{ijkμν})`
 with a nonzero `Λ` and integer polynomials `R_{ijkμν}` of `Y`-degree below `deg Q` that do not
 depend on `q`. The equations of the system say that every coefficient of `∑ q_{ijkμν} R_{ijkμν}`
-vanishes; then `F_q⁽ᵐ⁾(a y₁ + b y₂) = 0`. With `M = W S` the `X`-degrees stay below `2M`, so there
-are at most half as many equations as unknowns; and each coefficient of the system is at most the
-length of some `R_{ijkμν}`, hence at most `exp(κ N² √(log N))`.
+vanishes; then `F_q⁽ᵐ⁾(a y₁ + b y₂) = 0`. There are at most half as many equations as unknowns,
+and each coefficient of the system is at most `exp(κ N² √(log N))`.
+
+The proof is `aux_linear_system_column`. The presentation of
+`exists_iteratedDeriv_reduced_presentation` has `X`-degrees at most `M + c (1 + m + S)`, below the
+column bound `M + c (1 + m + S + T a)`, so `ReducedPresentations.mono` turns it into the
+hypothesis of the column case.
 
 From `Diaz/Mirror/aux_linear_system.lean` of
 [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean) at `465147a`, where it mirrors the

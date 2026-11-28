@@ -26,14 +26,15 @@ Write `φ(P) = P(ω, ω₁)` for `P ∈ ℤ[X][Y]`, `d = deg Q`, `s = √(log N)
 `F_q(z) = ∑ (∑_{μ,ν} q_{ijkμν} ω^μ ω₁^ν) z^i e^((j x₁ + k x₂) z)`, with integers
 `|q_{ijkμν}| ≤ e^(κ A)`, `i < S`, `j, k < 2N`, `μ < M ≤ κ S` and `ν < d`.
 
-The proof is that of `norm_to_polynomial_alg`, with the presentation `hpres` in place of
-`exists_iteratedDeriv_reduced_presentation`; the original's hypothesis `d > 0` follows
-from `Q` monic with `φ(Q) = 0`. At the point `a y₁ + b y₂` and the order `m < S / 2`,
+The derivatives are presented by the hypothesis `hpres`, in the form `ReducedPresentations`;
+`norm_to_polynomial_alg` is the case of the smaller degree bound of
+`exists_iteratedDeriv_reduced_presentation`. The degree `d > 0` follows from `Q` monic with
+`φ(Q) = 0`. At the point `a y₁ + b y₂` and the order `m < S / 2`,
 `Λ F_q⁽ᵐ⁾(a y₁ + b y₂) = φ(Pol)` with `Λ ≠ 0` and `Pol = ∑ q_{ijkμν} R_{ijkμν}` of `Y`-degree
 below `d`. Both `|Λ|` and the lengths of the `R_{ijkμν}` are at most `e^(κ₅ A)`, so `Pol` has
 length at most `e^(β A)`. The `X`-degree of `Pol` now grows with `a`: it is at most
 `e = M + c (1 + m + S + 2 N a)`. Since `a < 14 t₁ ≤ 14 N / s`, `2 N a ≤ 28 B`, so
-`e ≤ (κ + 31 c) B`, where the original has `(κ + 3 c) B`.
+`e ≤ (κ + 31 c) B`.
 
 If `F_q⁽ᵐ⁾(a y₁ + b y₂) ≠ 0`, the norm of `φ(Pol)` down to `ℚ(ω)` is an integer polynomial
 `P ≠ 0` of length at most `(c₁ e^(β A))^d` and degree at most `d (e + c₁)`, with
@@ -96,7 +97,7 @@ lemma le_exp_mul {x A : ℝ} (hx : 0 ≤ x) (hA : 1 ≤ A) : x ≤ Real.exp (x *
 
 end NormToPolynomialAlg
 
-open Polynomial NormToPolynomialAlgColumn in
+open Polynomial NormToPolynomialAlg in
 /-- **A small polynomial, one algebraic column.** Let $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$
 and let $Q\in\mathbb{Z}[X][Y]$ be monic in $Y$ with $Q(\omega,\omega_1)=0$ and minimal there, and
 suppose that the derivatives of the functions $F_q$ have reduced presentations as in the conclusion

@@ -35,6 +35,10 @@ bounds the three exponents. So `|P(ω)| ≤ e^(k A - N⁴ s / κ')` when
 `|F_q⁽ᵐ⁾(a y₁ + b y₂)| ≤ e^(-N⁴ s / κ')`, and this is below `e^(-C (k A) (k B)) = e^(-C k² N⁴)`
 as soon as `s ≥ 2 κ' (|C| k² + k + 1)`.
 
+The proof is `norm_to_polynomial_alg_column`, applied through `ReducedPresentations.mono` to the
+presentation of `exists_iteratedDeriv_reduced_presentation`, whose `X`-degrees are at most
+`M + c (1 + m + S)`. That case only gives the weaker bound `e ≤ (κ + 31 c) B`, which is enough.
+
 From `Diaz/Mirror/norm_to_polynomial_alg.lean` of
 [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean) at `465147a`, where it mirrors the
 proof accepted on Prove2Me as `FourExp.norm_to_polynomial_alg`.

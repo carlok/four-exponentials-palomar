@@ -23,9 +23,10 @@ public import Diaz.Mirror.exists_iteratedDeriv_reduced_presentation
 /-!
 # The auxiliary linear system, in the column case
 
-As in `aux_linear_system`, with the reduced presentation of the derivatives as the
-hypothesis `hpres`, the conclusion of `exists_iteratedDeriv_reduced_presentation_column`,
-whose `X`-degrees are at most `M + c (1 + m + S + T a)`.
+The reduced presentation of the derivatives is the hypothesis `hpres`, in the form
+`ReducedPresentations` with `X`-degrees at most `M + c (1 + m + S + T a)`: the conclusion of
+`exists_iteratedDeriv_reduced_presentation_column`. `aux_linear_system` is the case of the smaller
+bound `M + c (1 + m + S)`.
 
 Write `φ(P) = P(ω, ω₁)` for `P ∈ ℤ[X][Y]`, `S = ⌊N² / √(log N)⌋`, `t₁ = ⌊N / √(log N)⌋` and
 `t₂ = ⌊N √(log N)⌋`, and take `T = 2 N`. For each point `a y₁ + b y₂` and order `m`,

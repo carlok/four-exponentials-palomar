@@ -12,7 +12,9 @@ public import Diaz.Mirror.exists_iteratedDeriv_reduced_presentation
 /-!
 # Siegel's auxiliary function, in the column case
 
-As in `auxiliary_function_alg`, in two steps.
+The derivatives are presented by the hypothesis `hpres`, in the form `ReducedPresentations`;
+`auxiliary_function_alg` is the case of the presentation of
+`exists_iteratedDeriv_reduced_presentation`. The proof has two steps.
 
 * `aux_linear_system_column` turns the reduced presentation `hpres` into, for large `N`,
   an `M ≤ κ₁ S` and an integer linear system with at most half as many equations as unknowns and
@@ -22,8 +24,7 @@ As in `auxiliary_function_alg`, in two steps.
   non-zero coefficient `c_{ijk} = ∑ q_{ijkμν} ω^μ ω₁^ν`, and bounds `q` and `c` by
   `e^(κ N² √(log N))` with `κ ≥ κ₁`.
 
-Taking `N₀` past both thresholds, the auxiliary_function_alg_column `q` gives the auxiliary
-function.
+Taking `N₀` past both thresholds, the solution `q` gives the auxiliary function.
 
 From `Diaz/Mirror/auxiliary_function_alg_column.lean` of
 [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean) at `465147a`, where it mirrors the
